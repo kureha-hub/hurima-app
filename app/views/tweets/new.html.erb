@@ -61,9 +61,9 @@
                 <!-- メニュー -->
                 <ul class="dropdown-menu">
                     <li><%= link_to 'マイページ', user_path(current_user.id) %></li>
-                    <li><%= link_to 'いいね一覧', likes_path %></li>
+                    <li><%= link_to 'いいね一覧', user_path(current_user, section: "likes") %></li>
                     <li><%= link_to '投稿一覧', tweets_path %></li>
-                    <li><%= link_to 'ログアウト', destroy_user_session_path, method: :delete %></li>
+                    <%= button_to 'ログアウト', destroy_user_session_path, method: :delete, form_class: 'logout-link-form', class: 'logout-link' %>
                 </ul>
                 </li>
 

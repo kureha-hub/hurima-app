@@ -60,9 +60,9 @@
             </label>
             <ul class="dropdown-menu">
                 <li><%= link_to 'マイページ', user_path(current_user.id) %></li>
-                <li><%= link_to 'いいね一覧', likes_path %></li>
+                <li><%= link_to 'いいね一覧', user_path(current_user, section: "likes") %></li>
                 <li><%= link_to '投稿一覧', tweets_path %></li>
-                <li><%= button_to 'ログアウト', destroy_user_session_path, method: :delete, class: "logout-link" %></li>
+                <%= button_to 'ログアウト', destroy_user_session_path, method: :delete, form_class: 'logout-link-form', class: 'logout-link' %>
             </ul>
             </li>
 
@@ -76,19 +76,21 @@
     </header>
 
         <!-- ▼タグ検索トグル＋フォーム -->
-        <button id="toggle-tag-search" class="tag-search-toggle">タグ検索 ▼</button>
-
-        <div id="tag-search-box" style="display: none;" class="tag-search-box">
-        <%= form_tag({controller: "tweets", action: "index"}, method: :get) do %>
-            <% Tag.all.each do |tag| %>
-            <label class="tag-label">
-                <%= check_box_tag "tag_ids[]", tag.id %>
-                <%= tag.name %>
-            </label>
+        <div class="container inner">
+            <button id="toggle-tag-search" class="tag-search-toggle">タグ検索 ▼</button>
+            <div id="tag-search-box" style="display: none;" class="tag-search-box">
+            <%= form_tag({controller: "tweets", action: "index"}, method: :get) do %>
+                <% Tag.all.each do |tag| %>
+                <label class="tag-label">
+                    <%= check_box_tag "tag_ids[]", tag.id %>
+                    <%= tag.name %>
+                </label>
+                <% end %>
+                <%= submit_tag '検索', class: "tag-submit-button" %>
             <% end %>
-            <%= submit_tag '検索', class: "tag-submit-button" %>
-        <% end %>
+            </div>
         </div>
+        
 
 <!-- 商品リスト -->
 <div class="tweets-container inner">
@@ -150,55 +152,56 @@
 </html>
 
 <script>
-document.addEventListener("turbo:load", function() {
-document.querySelectorAll(".like-button").forEach(button => {
-    button.addEventListener("click", function(e) {
-    e.preventDefault();
+    document.addEventListener("turbo:load", function() {
+    document.querySelectorAll(".like-button").forEach(button => {
+        button.addEventListener("click", async function (e) {
+        e.preventDefault();
 
-    const tweetId = this.dataset.tweetId;
-    const likeId = this.dataset.likeId;
-    const isLiked = this.classList.contains("liked");
-    const method = isLiked ? "DELETE" : "POST";
-    const url = isLiked
-        ? `/tweets/${tweetId}/likes/${likeId}`
-        : `/tweets/${tweetId}/likes`;
+        const tweetId = this.dataset.tweetId;
+        const likeId = this.dataset.likeId;
+        const isLiked = this.classList.contains("liked");
+        const method = isLiked ? "DELETE" : "POST";
+        const url = isLiked
+            ? `/tweets/${tweetId}/likes/${likeId}`
+            : `/tweets/${tweetId}/likes`;
 
-    const likeCountSpan = this.querySelector(".like-count");
+        const likeCountSpan = this.querySelector(".like-count");
 
-    fetch(url, {
-        method: method,
-        headers: {
-        "X-CSRF-Token": document.querySelector("meta[name=csrf-token]").content,
-        "Content-Type": "application/json"
-        },
-        body: JSON.stringify({})
-    }).then(res => {
-        if (res.ok) {
-        this.classList.toggle("liked");
-
-        // いいね数の増減
-        const count = parseInt(likeCountSpan.textContent);
-        likeCountSpan.textContent = isLiked ? count - 1 : count + 1;
-
-        // ハートアニメーション
-        const heart = this.querySelector(".heart-icon");
-        heart.classList.remove("animate-pop");
-        void heart.offsetWidth; // リセットして再描画
-        heart.classList.add("animate-pop");
-
-        // unlike時に data-like-id を空にする
-        if (isLiked) {
-            this.dataset.likeId = "";
-        } else {
-            res.json().then(data => {
-            this.dataset.likeId = data.like_id; // create時に返すようにする（コントローラ修正要）
+        try {
+            const res = await fetch(url, {
+            method: method,
+            headers: {
+                "X-CSRF-Token": document.querySelector("meta[name=csrf-token]").content,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({})
             });
+
+            if (res.ok) {
+            if (isLiked) {
+                this.classList.remove("liked");
+                this.dataset.likeId = "";
+                likeCountSpan.textContent = parseInt(likeCountSpan.textContent) - 1;
+            } else {
+                const data = await res.json();
+                this.classList.add("liked");
+                this.dataset.likeId = data.like_id;
+                likeCountSpan.textContent = parseInt(likeCountSpan.textContent) + 1;
+            }
+
+            // ハートアニメーション
+            const heart = this.querySelector(".heart-icon");
+            heart.classList.remove("animate-pop");
+            void heart.offsetWidth;
+            heart.classList.add("animate-pop");
+            }
+        } catch (error) {
+            console.error("Error during like action:", error);
         }
-        }
+        });
     });
     });
-});
-});
+
 
 document.addEventListener("turbo:load", function () {
     const toggleBtn = document.getElementById("toggle-tag-search");

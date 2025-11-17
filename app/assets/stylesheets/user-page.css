@@ -39,6 +39,53 @@
     color: #888;
     }
 
+    /* ▼▼▼ ログアウト用 li 専用スタイル ▼▼▼ */
+    .mypage-sidebar li.mypage-logout-item {
+    padding: 0;  /* ← paddingはボタン内に移動 */
+    margin: 0;
+    border-bottom: 1px solid #ddd;
+    position: relative;
+    }
+
+    .mypage-sidebar li.mypage-logout-item::after {
+    content: '＞';
+    color: #888;
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    }
+
+    /* ▼ logout form本体 */
+    .mypage-logout-form {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    }
+
+    /* ▼ logoutボタン本体 */
+    .mypage-logout-link {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 14px 12px;
+    font-size: 16px;
+    text-align: left;
+    color: #333;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
+
+    /* hover時 */
+    .mypage-logout-link:hover {
+    background-color: #f6f6f6;
+    color: #00796b;
+    }
+
+    /* ▼ main部分 */
     .mypage-main {
     flex: 1;
     padding: 0 20px;
@@ -56,7 +103,7 @@
     display: block;
     }
 
-    /* 編集フォームスタイル */
+    /* ▼ 編集フォーム */
     .edit-form-container {
     background-color: #fff;
     padding: 32px;
@@ -131,7 +178,7 @@
     background-color: #999;
     }
 
-    /* 横並びでカードを表示するラッパー */
+    /* ▼ いいね・出品カード関連 */
     .like-list-container {
     display: flex;
     flex-wrap: wrap;
@@ -140,9 +187,7 @@
     margin-top: 20px;
     }
 
-    /* カード形式（いいね/出品共通） */
-    /* --- 出品・いいね共通カード（hover対応） --- */
-.like-card {
+    .like-card {
     width: 240px;
     border: 1px solid #ccc;
     border-radius: 12px;
@@ -150,18 +195,17 @@
     background-color: white;
     box-shadow: 0 2px 6px rgba(0,0,0,0.05);
     text-align: center;
-    transition: all 0.3s ease; /* ← スムーズに */
+    transition: all 0.3s ease;
     cursor: pointer;
-}
+    }
 
-.like-card:hover {
-    transform: translateY(-4px); /* 浮き上がる */
+    .like-card:hover {
+    transform: translateY(-4px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-}
+    }
 
-/* --- 画像共通化 --- */
-.like-image,
-.tweet-image {
+    .like-image,
+    .tweet-image {
     width: 100%;
     height: auto;
     max-height: 200px;
@@ -169,18 +213,9 @@
     border-radius: 8px;
     margin-bottom: 8px;
     transition: transform 0.3s ease;
-}
+    }
 
-.like-image:hover,
-.tweet-image:hover {
+    .like-image:hover,
+    .tweet-image:hover {
     transform: scale(1.03);
-}
-
-/* --- like-list-container 再利用（横並び） --- */
-.like-list-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    justify-content: flex-start;
-    margin-top: 20px;
-}
+    }

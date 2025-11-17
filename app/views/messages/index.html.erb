@@ -1,95 +1,136 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HurimaApp</title>
-    <%= stylesheet_link_tag 'tweet', media: 'all' %> <!-- アプリケーション全体でスタイルを適用 -->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HurimaApp</title>
+<%= stylesheet_link_tag 'tweet', media: 'all' %>
+<%= stylesheet_link_tag 'chat',  media: 'all' %>
 </head>
 
 <body>
-    <!--ヘッダー-->
-    <header class = header_tweet>
-        <div class = "container">
-        <!--ロゴ-->
-            <div class = "area_logo_header">
-                <a class="logo" href="#">
-                    <img src="/assets/hurima_logo.png" alt="ロゴ" class="header-logo" />
-                </a>
-                <!-- 検索バー -->
-                <div class="search-bar">
-                    <%= form_tag({controller: "tweets", action: "index"}, method: :get) do %>
-                        <%= label_tag :search, "検索" %> <!-- 検索のラベルを追加 -->
-                        <%= text_field_tag :search, nil, placeholder: "検索", class: "search-input" %>
-                        <%= submit_tag '検索', class: "search-submit" %> <!-- 検索ボタンにクラスを追加 -->
-                    <% end %>
-                </div>
-            </div>
+<!-- ヘッダー -->
+<header class="header_tweet">
+    <div class="container">
+    <!-- ロゴ＋検索 -->
+    <div class="area_logo_header">
+        <a class="logo" href="#">
+        <img src="/assets/hurima_logo.png" alt="ロゴ" class="header-logo" />
+        </a>
 
-        <!-- ナビゲーション -->
+        <div class="search-bar">
+        <%= form_tag({ controller: "tweets", action: "index" }, method: :get) do %>
+            <%= label_tag :search, "検索" %>
+            <%= text_field_tag :search, nil, placeholder: "検索", class: "search-input" %>
+            <%= submit_tag '検索', class: "search-submit" %>
+        <% end %>
+        </div>
+    </div>
+
+    <!-- ナビ -->
     <nav class="area_nav_header">
         <ul class="list_nav_header">
-            <!-- ホーム -->
-            <li class="home">
+        <!-- ホーム -->
+        <li class="home">
             <%= link_to tweets_path do %>
-                <svg class="icon home-icon" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24">
+            <svg class="icon home-icon" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24">
                 <path d="M12 6.453l9 8.375v9.172h-6v-6h-6v6h-6v-9.172l9-8.375zm12 5.695l-12-11.148-12 11.133 1.361 1.465 10.639-9.868 10.639 9.883 1.361-1.465z"/>
-                </svg>
+            </svg>
             <% end %>
-            </li>
-            <!-- ハート -->
-            <li class="favorite">
-                <%= link_to likes_path do %>
-                    <svg class="icon heart-icon" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24">
-                    <path d="m12 5.72c-2.624-4.517-10-3.198-10 2.461 0 3.725 4.345 7.727 9.303 12.54.194.189.446.283.697.283s.503-.094.697-.283c4.977-4.831 9.303-8.814 9.303-12.54 0-5.678-7.396-6.944-10-2.461z" />
-                    </svg>
-                <% end %>
-            </li>
-            <!-- ユーザーアイコン -->
-            <li class="user-dropdown">
-                <!-- 隠しチェックボックス -->
-                <input type="checkbox" id="toggle-user-menu" hidden>
-                
-                <!-- ラベルがクリック対象（ユーザーアイコン） -->
-                <label for="toggle-user-menu" class="user-icon-wrapper">
-                    <svg class="icon user-icon" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24">
-                    <path d="M19 7.001c0 3.865-3.134 7-7 7s-7-3.135-7-7c0-3.867 3.134-7.001 7-7.001s7 3.134 7 7.001zm-1.598 7.18c-1.506 1.137-3.374 1.82-5.402 1.82-2.03 0-3.899-.685-5.407-1.822-4.072 1.793-6.593 7.376-6.593 9.821h24c0-2.423-2.6-8.006-6.598-9.819z"/>
-                    </svg>
-                </label>
+        </li>
 
-                <!-- メニュー -->
-                <ul class="dropdown-menu">
-                    <li><%= link_to 'マイページ', user_path(current_user.id) %></li>
-                    <li><%= link_to 'いいね一覧', likes_path %></li>
-                    <li><%= link_to '投稿一覧', tweets_path %></li>
-                    <li><%= link_to 'ログアウト', destroy_user_session_path, method: :delete %></li>
-                </ul>
-                </li>
+        <!-- いいね -->
+        <li class="favorite">
+            <%= link_to likes_path do %>
+            <svg class="icon heart-icon" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24">
+                <path d="m12 5.72c-2.624-4.517-10-3.198-10 2.461 0 3.725 4.345 7.727 9.303 12.54.194.189.446.283.697.283s.503-.094.697-.283c4.977-4.831 9.303-8.814 9.303-12.54 0-5.678-7.396-6.944-10-2.461z" />
+            </svg>
+            <% end %>
+        </li>
 
+        <!-- ユーザー -->
+        <li class="user-dropdown">
+            <input type="checkbox" id="toggle-user-menu" hidden>
+            <label for="toggle-user-menu" class="user-icon-wrapper">
+            <svg class="icon user-icon" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24">
+                <path d="M19 7.001c0 3.865-3.134 7-7 7s-7-3.135-7-7c0-3.867 3.134-7.001 7-7.001s7 3.134 7 7.001zm-1.598 7.18c-1.506 1.137-3.374 1.82-5.402 1.82-2.03 0-3.899-.685-5.407-1.822-4.072 1.793-6.593 7.376-6.593 9.821h24c0-2.423-2.6-8.006-6.598-9.819z"/>
+            </svg>
+            </label>
+            <ul class="dropdown-menu">
+            <li><%= link_to 'マイページ', user_path(current_user.id) %></li>
+            <li><%= link_to 'いいね一覧', likes_path %></li>
+            <li><%= link_to '投稿一覧', tweets_path %></li>
+            <%= button_to 'ログアウト', destroy_user_session_path, method: :delete, form_class: 'logout-link-form', class: 'logout-link' %>
+            </ul>
+        </li>
 
-            </li>
-            <!-- 出品 -->
-            <li class ="btn_tweet">
+        <!-- 出品 -->
+        <li class="btn_tweet">
             <%= link_to "出品", new_tweet_path, class: "btn_tweet" %>
-            </li>
+        </li>
         </ul>
-        </nav>
-
+    </nav>
     </div>
 </header>
-<!--　ヘッダ終わり--> 
+<!-- ヘッダー終わり -->
 
-<h2>チャット</h2>
+<!-- チャット -->
+<div class="new-tweet-container chat-container-card">
+    <h1 class="chat-page-title">チャット</h1>
 
-<% @messages.each do |message| %>
-    <p><strong><%= message.user.name %>:</strong> <%= message.body %></p>
-<% end %>
+    <!-- 出品フォームと同じカード枠 -->
+    <div class="form-card chat-card">
+    <!-- 上：メッセージ一覧 -->
+    <div class="chat-messages">
+        <% @messages.each do |message| %>
+        <div class="chat-message <%= message.user_id == current_user.id ? 'my-message' : 'other-message' %>">
+            <div class="avatar">
+            <% if message.user.image.attached? %>
+                <%= image_tag message.user.image, class: "avatar-img", alt: message.user.name %>
+            <% else %>
+                <div class="avatar-fallback">未設定</div>
+            <% end %>
+            </div>
 
-<%= form_with(model: [@order, @message]) do |f| %>
-    <%= f.text_area :body, rows: 3 %><br>
-    <%= f.submit "送信" %>
-<% end %>
+            <div class="bubble">
+            <div class="meta">
+                <span class="name"><%= message.user.name %></span>
+            </div>
+            <div class="text"><%= simple_format(h(message.body)) %></div>
+            </div>
+        </div>
+        <% end %>
+    </div>
+
+    <!-- 下：入力 -->
+    <%= form_with(model: [@order, @message], local: true, html: { class: 'chat-form' }) do |f| %>
+        <div class="chat-input-row">
+        <%= f.text_area :body, rows: 2, class: 'chat-input', placeholder: "メッセージを入力..." %>
+        <%= f.submit "送信", class: "chat-send-btn" %>
+        </div>
+    <% end %>
+    </div>
+</div>
 
 <% if current_user.id == @order.tweet.user_id %>
-    <%= button_to "取引を中止する", order_path(@order), method: :delete, data: { confirm: "本当に取引を中止しますか？" }, class: "btn btn-danger" %>
+    <%= button_to "取引を中止する", order_path(@order),
+        method: :delete, data: { confirm: "本当に取引を中止しますか？" }, class: "btn btn-danger" %>
 <% end %>
+
+<footer>
+    <div class="footer-content">
+    <p>© 2025 HurimaApp</p>
+    </div>
+</footer>
+
+<script>
+    function scrollMessagesToBottom() {
+    const el = document.querySelector('.chat-messages');
+    if (el) el.scrollTop = el.scrollHeight;
+    }
+    document.addEventListener("turbo:load", scrollMessagesToBottom);
+    document.addEventListener("turbo:render", scrollMessagesToBottom);
+    document.addEventListener("DOMContentLoaded", scrollMessagesToBottom);
+</script>
+</body>
+</html>

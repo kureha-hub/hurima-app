@@ -80,6 +80,14 @@
   const registerBtn = document.querySelector('.signin-btn');
   const loginBtn = document.querySelector('.login-btn');
 
+  // ★ 初期状態をURLパラメータで制御
+  const urlParams = new URLSearchParams(window.location.search);
+  const mode = urlParams.get('mode');
+  if (mode === 'signin') {
+    container.classList.add('active');
+  }
+
+  // 切り替えイベント
   registerBtn.addEventListener('click', () => {
     container.classList.add('active');
   });
@@ -87,7 +95,4 @@
   loginBtn.addEventListener('click', () => {
     container.classList.remove('active');
   });
-
 </script>
-
-

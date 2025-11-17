@@ -9,7 +9,7 @@ body {
 
 .inner{
     max-width: 1600px;
-    width: 94;
+    width: 94%;
     margin-left: auto;
     margin-right: auto;
 }
@@ -155,6 +155,29 @@ body {
 .nav-heart-icon:hover {
     fill: #f44f77;  
 }
+.logout-link {
+    display: block;
+    width: 100%;
+    border: none;
+    background: none;
+    color: #333;
+    font-size: 16px;
+    text-align: left;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.logout-link:hover {
+    background-color: #e0f7f7;
+    color: #00796b;
+    text-decoration: underline;
+}
+
+/* form自体の余白をなくす */
+.logout-link-form {
+    margin: 0;
+}
+
 
 .btn_tweet a,
 .btn_tweet {
@@ -194,15 +217,19 @@ margin: 20px 0;
 }
 
 .tag-search-toggle {
-background-color: #0FAFAA;
-color: #fff;
-padding: 8px 16px;
-border: none;
-border-radius: 6px;
-font-size: 14px;
-cursor: pointer;
-transition: background-color 0.2s;
+    width: 100%;
+    display: block;
+    padding: 8px;
+    font-size: 16px;
+    background-color: #0FAFAA;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: 10px;
 }
+
 
 .tag-search-toggle:hover {
 background-color: #0c9898;

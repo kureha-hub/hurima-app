@@ -50,7 +50,7 @@
             <li><%= link_to 'マイページ', user_path(current_user.id) %></li>
             <li><%= link_to 'いいね一覧', likes_path %></li>
             <li><%= link_to '投稿一覧', tweets_path %></li>
-            <li><%= link_to 'ログアウト', destroy_user_session_path, method: :delete %></li>
+            <%= button_to 'ログアウト', destroy_user_session_path, method: :delete, form_class: 'logout-link-form', class: 'logout-link' %>
         </ul>
         </li>
         <li class="btn_tweet">
@@ -67,9 +67,14 @@
     <li onclick="showSection('profile')">プロフィール</li>
     <li onclick="showSection('likes')">いいね一覧</li>
     <li onclick="showSection('tweets')">出品一覧</li>
-    <li onclick="showSection('trades')">取引した商品</li>
     <li onclick="showSection('edit')">プロフィール編集</li>
-    <li><%= button_to 'ログアウト', destroy_user_session_path, method: :delete %></li>
+    <li class="mypage-logout-item">
+        <%= button_to 'ログアウト',
+            destroy_user_session_path,
+            method: :delete,
+            form_class: 'mypage-logout-form',
+            class: 'mypage-logout-link' %>
+    </li>
     </ul>
 </aside>
 
@@ -107,7 +112,7 @@
 
                         <!-- 商品画像 -->
                         <% if tweet.image.attached? %>
-                            <%= link_to tweet_path(tweet.id) do %>
+                            <%= link_to edit_tweet_path(tweet.id) do %>
                                 <%= image_tag tweet.image, size: "250x200", class: "tweet-image" %>
                             <% end %>
                         <% else %>

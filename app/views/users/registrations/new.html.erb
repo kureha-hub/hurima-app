@@ -64,8 +64,36 @@
         <p>Don't have an account?</p>
         <button class="btn signin-btn">Signin</button>
       </div>
+
+      <div class="toggle-pannel toggle-right">
+        <h1>Welcome Back!</h1>
+        <p>Already have an account?</p>
+        <button class="btn login-btn">Login</button>
+      </div>
     </div>
   </div>
 </body>
 </html>
+
+<script>
+  const container = document.querySelector('.container');
+  const registerBtn = document.querySelector('.signin-btn');
+  const loginBtn = document.querySelector('.login-btn');
+
+  // ★ 初期状態をURLパラメータで制御
+  const urlParams = new URLSearchParams(window.location.search);
+  const mode = urlParams.get('mode');
+  if (mode === 'signin') {
+    container.classList.add('active');
+  }
+
+  // 切り替えイベント
+  registerBtn.addEventListener('click', () => {
+    container.classList.add('active');
+  });
+
+  loginBtn.addEventListener('click', () => {
+    container.classList.remove('active');
+  });
+</script>
 

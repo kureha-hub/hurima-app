@@ -19,20 +19,94 @@
         <a class="logo" href="#">
             <img src="<%= asset_path('hurima_logo.png') %>" alt="HurimaApp Logo">
         </a>
-        <div class="nav-links">
+        <div class="nav">
             <ul class="buttons">
                 <li><%= link_to 'ログイン', tweets_path, class: 'button1' %></li>
-                <li><%= link_to 'サインイン', new_user_registration_path, class: 'button2' %></li>
+                <li><%= link_to 'サインイン', "#{new_user_session_path}?mode=signin", class: 'button2' %></li>
             </ul>
         </div>
         </nav>
 
         <div class="text-box">
             <h1>教科書を通じて、つながろう</h1>
-            <h2>出品とチャットで、同じ大学の仲間と教科書をシェアしよう</p>
+            <h2>出品とチャットで、同じ大学の仲間<br>と教科書をシェアしよう</h2>
             <%= link_to 'さっそく出品する', new_user_registration_path, class: 'hero-btn' %>
         </div>
     </section>
-</body>
+
+    <!-- 問題提起セクション -->
+    <section class="problem-section">
+    <div class="container">
+        <div class="problem-left">
+        <h3 class="problem-section-title">あなたにも<br><span class="highlight">こんな困りごと</span>ありませんか？</h3>
+        <div class="bubble-list">
+            <div class="speech-bubble">
+            <i class="fas fa-box-open icon"></i>
+            <p>メルカリは発送が面倒で間に合わなかった……</p>
+            </div>
+            <div class="speech-bubble">
+            <i class="fas fa-comments icon"></i>
+            <p>掲示板はやりとりが続かなくて断念……</p>
+            </div>
+            <div class="speech-bubble">
+            <i class="fas fa-user-graduate icon"></i>
+            <p>教科書を譲ってくれる人が見つからない……</p>
+            </div>
+        </div>
+        </div>
+        <div class="problem-right">
+        <img src="<%= asset_path('worry-people.png') %>" alt="悩んでいる人" class="problem-image">
+        </div>
+    </div>
+    </section>
+
+    <!-- 特徴カード -->
+    <section class="section-wrap">
+    <div class="wave-top">
+        <img src="<%= asset_path('wave.svg') %>" class="wave">
+    </div>
+
+    <h2 class="section-title">HurimaAppで広がる学生生活</h2>
+    <div class="feature-body flex inner">
+        <div class="feature-list">
+        <div class="feature-number">01</div>
+        <h3>その場で受け渡し、スムーズ取引</h3>
+        <p><img src="<%= asset_path('free.png') %>" alt="直接受け渡し" class="feature-img"></p>
+        <h4>大学内で顔の見えるやりとり</h4>
+        <ul>
+            <li>手軽に渡せてすぐ使える</li>
+            <li>送料や梱包の手間が不要</li>
+        </ul>
+        </div>
+        <div class="feature-list">
+        <div class="feature-number">02</div>
+        <h3>ほしい本がすぐ見つかる</h3>
+        <p><img src="<%= asset_path('University.png') %>" alt="検索機能" class="feature-img"></p>
+        <h4>学部や講義名で絞り込める便利検索</h4>
+        <ul>
+            <li>学部・学年での検索対応</li>
+            <li>講義名でもラクラク検索</li>
+        </ul>
+        </div>
+        <div class="feature-list">
+        <div class="feature-number">03</div>
+        <h3>先輩・後輩ともつながる</h3>
+        <p><img src="<%= asset_path('tunagaru.png') %>" alt="つながる" class="feature-img"></p>
+        <h4>チャットで気軽にやりとり</h4>
+        <ul>
+            <li>サークルに入らなくても交流できる</li>
+            <li>教科書をきっかけに<br>学内ネットワークが広がる</li>
+        </ul>
+        </div>
+    </div>
+        <div class="wave-bottom">
+        <img src="<%= asset_path('wave-bottom.svg') %>" class="wave">
+    </div>
+    </section>
+
+<footer class="footer">
+    <p><small>© 2025 HurimaApp</small></p>
+</footer>
+
 </body>
 </html>

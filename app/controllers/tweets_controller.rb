@@ -9,8 +9,20 @@ class TweetsController < ApplicationController
 
         # ② フリーワード検索（body 内を対象）
         if params[:search].present?
-            @tweets = @tweets.where("body LIKE ?", "%#{params[:search]}%")
+            terms = params[:search].to_s.strip.gsub(/\s+/, ' ').split(' ').uniq
+            like  = ActiveRecord::Base.connection.adapter_name =~ /PostgreSQL/i ? 'ILIKE' : 'LIKE'
+
+            terms.each do |word|
+            pat = "%#{ActiveRecord::Base.sanitize_sql_like(word)}%"
+            @tweets = @tweets.where(<<~SQL, p1: pat, p2: pat, p3: pat, p4: pat, p5: pat, p6: pat)
+                tweets.product_name #{like} :p1 OR
+                tweets.lecture      #{like} :p2 OR
+                tweets.university   #{like} :p3 OR
+                tweets.body         #{like} :p4 
+            SQL
+            end
         end
+
 
         # ③ タグで絞り込み（check_box_tag "tag_ids[]" で配列送信）
         if params[:tag_ids].present?
